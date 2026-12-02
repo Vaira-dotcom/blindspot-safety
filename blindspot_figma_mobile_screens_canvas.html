@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLINDSPOT - Figma Mobile Screens (390x844)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        magenta: {
+                            top: '#D81B60',
+                            mid: '#B81455',
+                            bottom: '#880E4F',
+                            pill: '#C9185B',
+                        },
+                        softpink: {
+                            DEFAULT: '#FCE4EC',
+                            light: '#FFF0F5',
+                            bar: '#F8BBD0',
+                        },
+                        cctv: '#2D3436',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px;
+            background-color: #1E1E1E;
+        }
+        .phone-screen {
+            width: 390px;
+            height: 844px;
+            background: linear-gradient(180deg, #D81B60 0%, #AD1457 52%, #880E4F 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Container Horisontal 5 Frame HP (390x844) untuk html.to.design -->
+    <div class="inline-flex items-start gap-12">
+
+        <!-- ==================== SCREEN 1: LOGIN (390x844) ==================== -->
+        <div id="Screen-01-Login" class="phone-screen px-6 py-10 justify-center">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h1 class="font-display font-extrabold text-[32px] tracking-tight text-white leading-tight">BLINDSPOT</h1>
+                    <p class="text-[12px] text-white/90 mt-1 font-normal">Pantau keselamatan kerja dengan AI.</p>
+                </div>
+                <div class="bg-white/15 border border-white/25 px-3 py-1.5 rounded-2xl text-right shrink-0">
+                    <p class="text-[10px] font-bold text-white">14:54:00 WIB</p>
+                    <p class="text-[9px] text-white/80">Rab, 2 Des 2026</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[26px] p-6 text-gray-900 shadow-xl">
+                <h2 class="font-display font-bold text-lg text-gray-900 mb-4">Masuk</h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-500 mb-1">ID pengguna atau nama lengkap</label>
+                        <div class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-white text-gray-400 text-[11px] font-medium flex items-center">
+                            Contoh: OP-100 atau Marcello Este Camarro
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-500 mb-1">Kata sandi</label>
+                        <div class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-white text-gray-400 text-[11px] font-medium flex items-center">
+                            Masukkan kata sandi
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="w-full py-3 rounded-full bg-[#C9185B] text-white font-bold text-xs text-center shadow-md">
+                            Masuk
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <span class="text-[11px] text-gray-400">Lupa kata sandi?</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 2: BERANDA (390x844) ==================== -->
+        <div id="Screen-02-Beranda" class="phone-screen px-4 pt-5 pb-24">
+            <div class="space-y-3">
+                <!-- Header Bar -->
+                <div class="flex items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-1.5">
+                        <div class="bg-white rounded-full px-2 py-1 flex items-center gap-1 shadow-md">
+                            <span class="w-4 h-4 rounded-full bg-amber-400 text-white flex items-center justify-center">
+                                <i data-lucide="video" class="w-2.5 h-2.5"></i>
+                            </span>
+                            <span class="text-[10px] font-extrabold text-gray-900">12</span>
+                            <span class="w-4 h-4 rounded-full bg-[#C9185B] text-white flex items-center justify-center">
+                                <i data-lucide="plus" class="w-2.5 h-2.5"></i>
+                            </span>
+                        </div>
+                        <div class="bg-white/15 border border-white/25 rounded-full px-2 py-1 text-[9px] font-bold text-white">
+                            14:54:00 WIB
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1">
+                        <div class="bg-white/20 border border-white/30 text-white px-2 py-1 rounded-full text-[9px] font-bold flex items-center gap-1">
+                            <i data-lucide="lock" class="w-2.5 h-2.5 text-pink-200"></i>
+                            <span>Operator K3 · OP-101</span>
+                        </div>
+                        <div class="bg-white text-[#C9185B] px-2 py-1 rounded-full text-[9px] font-extrabold shadow-md flex items-center gap-1">
+                            <i data-lucide="log-out" class="w-2.5 h-2.5"></i>
+                            <span>Keluar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Greeting + Mascot -->
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex-1 bg-white rounded-[20px] p-3 text-gray-900 shadow-md flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-[#F8BBD0] text-[#C9185B] flex items-center justify-center shrink-0">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-display font-extrabold text-[13px] text-gray-900 truncate">Halo, Sandi Sultan!</h3>
+                            <p class="text-[10px] text-[#C9185B] font-semibold truncate">Zona: Semua Kamera (Monitoring)</p>
+                            <p class="text-[9px] text-gray-400 truncate">Semangat jaga keselamatan kerja hari ini</p>
+                        </div>
+                    </div>
+
+                    <!-- Cute Robot Mascot -->
+                    <div class="shrink-0 w-12 h-14 flex items-center justify-center">
+                        <svg viewBox="0 0 80 92" class="w-12 h-14">
+                            <line x1="40" y1="6" x2="40" y2="15" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="40" cy="5" r="3.5" fill="#7DD3FC"/>
+                            <rect x="10" y="24" width="6" height="12" rx="3" fill="#E2E8F0"/>
+                            <rect x="64" y="24" width="6" height="12" rx="3" fill="#E2E8F0"/>
+                            <rect x="15" y="14" width="50" height="32" rx="14" fill="#FFFFFF"/>
+                            <rect x="21" y="20" width="38" height="20" rx="9" fill="#1E293B"/>
+                            <circle cx="32" cy="30" r="4" fill="#38BDF8"/>
+                            <circle cx="48" cy="30" r="4" fill="#38BDF8"/>
+                            <circle cx="33" cy="28.5" r="1.2" fill="#FFFFFF"/>
+                            <circle cx="49" cy="28.5" r="1.2" fill="#FFFFFF"/>
+                            <rect x="23" y="49" width="34" height="26" rx="11" fill="#FFFFFF"/>
+                            <circle cx="40" cy="61" r="5" fill="#FCE4EC"/>
+                            <circle cx="40" cy="61" r="2.5" fill="#D81B60"/>
+                            <rect x="13" y="51" width="7" height="16" rx="3.5" fill="#F1F5F9"/>
+                            <rect x="60" y="51" width="7" height="16" rx="3.5" fill="#F1F5F9"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Skor Kepatuhan Card -->
+                <div class="rounded-[22px] p-3.5 bg-white/15 border border-white/25 shadow-lg flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] text-white/90 font-medium">Skor kepatuhan APD</p>
+                        <p class="font-display font-extrabold text-[32px] text-white leading-none my-1">83%</p>
+                        <p class="text-[10px] text-white/85">15 patuh · 3 anomali aktif</p>
+                        <div class="mt-2 inline-block px-3.5 py-1 rounded-full bg-white text-[#C9185B] font-bold text-[10px] shadow-sm">
+                            + Lihat alert
+                        </div>
+                    </div>
+                    <div class="w-14 h-14 rounded-full bg-amber-400/25 border-2 border-amber-300/70 flex items-center justify-center shrink-0">
+                        <div class="w-10 h-10 rounded-full bg-amber-400 flex items-center justify-center text-white shadow">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-Column Stat Cards -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[10px] font-semibold text-gray-500">Alert aktif</p>
+                            <i data-lucide="arrow-up-right" class="w-3 h-3 text-[#C9185B]"></i>
+                        </div>
+                        <p class="font-display font-extrabold text-xl text-gray-900 mt-0.5">3</p>
+                        <p class="text-[9px] text-gray-400 mt-0.5 mb-1.5">perlu tindakan</p>
+                        <div class="w-full h-1.5 bg-softpink rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C9185B] rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <p class="text-[10px] font-semibold text-gray-500">Kamera aktif</p>
+                        <p class="font-display font-extrabold text-xl text-gray-900 mt-0.5">12/12</p>
+                        <p class="text-[9px] text-emerald-600 font-medium mt-0.5 mb-1.5">AI & Thermal online</p>
+                        <div class="w-full h-1.5 bg-softpink rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C9185B] rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zona Dipantau -->
+                <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-softpink text-[#C9185B] flex items-center justify-center shrink-0">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[9px] font-semibold text-gray-400">Zona dipantau</p>
+                        <h4 class="font-display font-extrabold text-xs text-gray-900 truncate">Assembly A Zona 3</h4>
+                        <div class="w-full h-1.5 bg-softpink rounded-full overflow-hidden my-1">
+                            <div class="h-full bg-[#C9185B] rounded-full" style="width: 91%"></div>
+                        </div>
+                        <p class="text-[9px] text-gray-500">Kepatuhan 91% · 1 pelanggaran</p>
+                    </div>
+                </div>
+
+                <!-- Insight & Tindakan -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <h4 class="font-display font-extrabold text-[10px] text-gray-900 mb-1">Insight hari ini</h4>
+                        <p class="text-[9px] text-gray-600 leading-snug">
+                            Pelanggaran APD helm & <span class="font-bold text-orange-600">suhu mesin CNC #02 (94°C)</span> terdeteksi.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <h4 class="font-display font-extrabold text-[10px] text-gray-900 mb-1">Perlu tindakan</h4>
+                        <p class="text-[9px] text-gray-600 leading-snug">
+                            <span class="font-bold text-gray-900">3 kasus</span> aktif (APD, postur & overheat mesin).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hari Tanpa Insiden -->
+                <div class="bg-white rounded-[18px] px-3.5 py-2.5 text-gray-900 shadow-md flex items-center justify-between gap-2">
+                    <span class="font-display font-bold text-[10px] text-gray-800 leading-tight max-w-[65px]">Hari tanpa insiden</span>
+                    <div class="flex items-center gap-1">
+                        <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                        <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                        <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                        <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                        <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                        <span class="w-4 h-4 rounded-full border border-pink-200 bg-white"></span>
+                        <span class="w-4 h-4 rounded-full border border-pink-200 bg-white"></span>
+                    </div>
+                    <span class="font-display font-extrabold text-[11px] text-gray-800">5/7</span>
+                </div>
+            </div>
+
+            <!-- Floating Bottom Nav -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white rounded-full p-1.5 shadow-xl flex items-center justify-between">
+                <div class="flex-1 py-1.5 rounded-full bg-softpink text-[#C9185B] flex flex-col items-center">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-bold">Beranda</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Pantau</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center relative">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Alert</span>
+                    <span class="absolute top-1 right-4 w-3.5 h-3.5 rounded-full bg-[#C9185B] text-white text-[8px] font-extrabold flex items-center justify-center">3</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Laporan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 3: PANTAU LIVE (390x844) ==================== -->
+        <div id="Screen-03-Pantau" class="phone-screen px-4 pt-6 pb-24">
+            <div class="space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display font-extrabold text-lg text-white">Pantau live</h2>
+                    <span class="bg-white/15 border border-white/25 px-2.5 py-1 rounded-full text-[10px] font-bold text-white">14:54:00 WIB</span>
+                </div>
+
+                <!-- Main CCTV Card -->
+                <div class="bg-white rounded-[22px] p-3 text-gray-900 shadow-lg">
+                    <div class="relative w-full h-48 bg-cctv rounded-[16px] overflow-hidden">
+                        <div class="absolute top-2.5 left-2.5 bg-black/65 text-white px-2.5 py-1 rounded-full text-[9px] font-semibold flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                            <span>CAM 1 · Assembly A Zona 3</span>
+                        </div>
+                        <div class="absolute top-2.5 right-2.5 bg-black/55 text-white/90 px-2 py-0.5 rounded text-[8px] font-mono">
+                            14:54:00 WIB
+                        </div>
+
+                        <div class="absolute inset-0 flex items-center justify-around px-4 pt-9 pb-3">
+                            <div class="relative w-14 h-24 border border-emerald-400">
+                                <span class="absolute -top-4 left-0 bg-emerald-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">OK</span>
+                            </div>
+                            <div class="relative w-14 h-24 border border-red-500">
+                                <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Helm tidak ada</span>
+                            </div>
+                            <div class="relative w-14 h-24 border border-emerald-400">
+                                <span class="absolute -top-4 left-0 bg-emerald-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">OK</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-2 px-1">
+                        <p class="text-[10px] text-red-600 font-semibold">3 pekerja terdeteksi · 1 pelanggaran</p>
+                        <span class="text-[10px] font-bold text-[#C9185B]">Tindak lanjuti →</span>
+                    </div>
+                </div>
+
+                <!-- 2x2 Grid Kamera -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[9px] font-semibold text-gray-400">CAM 2</p>
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-xs text-gray-900 mt-0.5">Conveyor Bay 2</h4>
+                        <p class="text-[10px] text-red-600 font-bold mt-0.5">1 pelanggaran</p>
+                    </div>
+
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[9px] font-semibold text-gray-400">CAM 3</p>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-xs text-gray-900 mt-0.5">Gudang B</h4>
+                        <p class="text-[10px] text-emerald-600 font-semibold mt-0.5">Aman</p>
+                    </div>
+
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[9px] font-semibold text-gray-400">CAM 4</p>
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-xs text-gray-900 mt-0.5">Welding Area</h4>
+                        <p class="text-[10px] text-orange-600 font-bold mt-0.5">Overheat 94°C</p>
+                    </div>
+
+                    <div class="bg-white rounded-[18px] p-3 text-gray-900 shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[9px] font-semibold text-gray-400">CAM 5</p>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-xs text-gray-900 mt-0.5">Loading Dock</h4>
+                        <p class="text-[10px] text-emerald-600 font-semibold mt-0.5">Aman</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Bottom Nav -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white rounded-full p-1.5 shadow-xl flex items-center justify-between">
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Beranda</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full bg-softpink text-[#C9185B] flex flex-col items-center">
+                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-bold">Pantau</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center relative">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Alert</span>
+                    <span class="absolute top-1 right-4 w-3.5 h-3.5 rounded-full bg-[#C9185B] text-white text-[8px] font-extrabold flex items-center justify-center">3</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Laporan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 4: DETAIL ALERT (390x844) ==================== -->
+        <div id="Screen-04-Alert" class="phone-screen px-4 pt-6 pb-24">
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-extrabold text-lg text-white leading-tight">Detail alert</h2>
+                        <p class="text-[10px] text-white/85">Peran aktif: <span class="font-bold underline">Tria Indah Pertiwi (Supervisor)</span></p>
+                    </div>
+                    <span class="bg-white/15 border border-white/25 px-2.5 py-1 rounded-full text-[10px] font-bold text-white">14:54:00 WIB</span>
+                </div>
+
+                <!-- Queue Selector -->
+                <div class="bg-white/15 border border-white/25 rounded-[20px] p-2.5">
+                    <div class="flex items-center justify-between mb-1.5 px-1">
+                        <p class="text-[10px] font-bold text-white">Antrean Kasus (3 aktif)</p>
+                        <p class="text-[9px] text-white/80">Pilih kasus</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <div class="p-2 rounded-xl bg-white text-gray-900 shadow">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-extrabold text-[#C9185B]">CAM 1</span>
+                                <span class="px-1 rounded bg-red-100 text-red-700 text-[7px] font-bold">Baru</span>
+                            </div>
+                            <p class="font-bold text-[9px] truncate mt-0.5">Pekerja ID 147</p>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/10 text-white border border-white/20">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-extrabold text-pink-200">CAM 2</span>
+                                <span class="px-1 rounded bg-red-100 text-red-700 text-[7px] font-bold">Baru</span>
+                            </div>
+                            <p class="font-bold text-[9px] truncate mt-0.5">Pekerja ID 208</p>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/10 text-white border border-white/20">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-extrabold text-pink-200">CAM 4</span>
+                                <span class="px-1 rounded bg-orange-100 text-orange-700 text-[7px] font-bold">Baru</span>
+                            </div>
+                            <p class="font-bold text-[9px] truncate mt-0.5">Mesin CNC #02</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Snapshot Card -->
+                <div class="bg-white rounded-[22px] p-3 text-gray-900 shadow-lg">
+                    <div class="relative w-full h-36 bg-cctv rounded-[16px] overflow-hidden">
+                        <div class="absolute top-2 left-2 bg-black/60 text-white px-2 py-0.5 rounded-full text-[9px] font-semibold">
+                            14:54 WIB · Assembly A Zona 3
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center pt-6">
+                            <div class="relative w-16 h-24 border border-red-500">
+                                <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">
+                                    Helm tidak ada
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-2.5 px-1 flex items-start justify-between">
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm text-gray-900">Pekerja ID 147</h3>
+                            <p class="text-[10px] text-gray-500">Helm tidak dipakai · 14:54 WIB</p>
+                            <div class="mt-1.5 flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-red-700 text-white text-[9px] font-bold">ALERT · Baru</span>
+                                <span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[9px] font-semibold">PPE Detector</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-softpink text-[#C9185B] text-[9px] font-extrabold">CAM 1</span>
+                    </div>
+                </div>
+
+                <!-- Tindakan Supervisor -->
+                <div class="bg-white rounded-[22px] p-3 text-gray-900 shadow-md space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <p class="text-[10px] font-semibold text-gray-500">Tindakan (Wewenang Supervisor)</p>
+                        <span class="text-[9px] font-bold text-[#C9185B]">SPV-201</span>
+                    </div>
+                    <div class="w-full py-2.5 px-4 rounded-full bg-[#C9185B] text-white font-bold text-xs text-center shadow-sm">
+                        Tandai selesai
+                    </div>
+                </div>
+
+                <!-- Riwayat -->
+                <div class="bg-white rounded-[22px] p-3 text-gray-900 shadow-md">
+                    <p class="text-[10px] font-semibold text-gray-500 mb-2 px-1">Riwayat</p>
+                    <div class="space-y-1.5 text-[10px] px-1">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-gray-400 font-medium shrink-0">14:54 WIB</span>
+                            <span class="text-gray-800 font-medium">Terdeteksi oleh CAM 1 (YOLOv8 PPE)</span>
+                        </div>
+                        <div class="flex items-start gap-2.5 pt-1.5 border-t border-gray-100">
+                            <span class="text-gray-400 font-medium shrink-0">14:54 WIB</span>
+                            <span class="text-gray-800 font-medium">Notifikasi dikirim ke dashboard</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Bottom Nav -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white rounded-full p-1.5 shadow-xl flex items-center justify-between">
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Beranda</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Pantau</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full bg-softpink text-[#C9185B] flex flex-col items-center relative">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-bold">Alert</span>
+                    <span class="absolute top-1 right-4 w-3.5 h-3.5 rounded-full bg-[#C9185B] text-white text-[8px] font-extrabold flex items-center justify-center">3</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Laporan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 5: LAPORAN KESELAMATAN (390x844) ==================== -->
+        <div id="Screen-05-Laporan" class="phone-screen px-4 pt-6 pb-24">
+            <div class="space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display font-extrabold text-lg text-white">Laporan keselamatan</h2>
+                    <span class="bg-white/15 border border-white/25 px-2.5 py-1 rounded-full text-[10px] font-bold text-white">14:54:00 WIB</span>
+                </div>
+
+                <!-- Top 2 Metrics -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md">
+                        <p class="text-[10px] font-semibold text-gray-500">Skor minggu ini</p>
+                        <p class="font-display font-extrabold text-[26px] text-gray-900 mt-1 leading-none">96%</p>
+                    </div>
+                    <div class="bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md">
+                        <p class="text-[10px] font-semibold text-gray-500">Kasus ditutup</p>
+                        <p class="font-display font-extrabold text-[26px] text-gray-900 mt-1 leading-none">9/12</p>
+                    </div>
+                </div>
+
+                <!-- Kepatuhan Per Zona -->
+                <div class="bg-white rounded-[22px] p-3.5 text-gray-900 shadow-md space-y-2.5">
+                    <h3 class="font-display font-extrabold text-xs text-gray-900">Kepatuhan & keamanan per zona</h3>
+
+                    <div>
+                        <p class="text-[10px] font-medium text-gray-600 mb-1">Assembly A Zona 3 · 91%</p>
+                        <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C9185B] rounded-full" style="width: 91%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-[10px] font-medium text-gray-600 mb-1">Conveyor Bay 2 · 94%</p>
+                        <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C9185B] rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-[10px] font-medium text-gray-600 mb-1">Welding Area (Mesin CNC #02) · 88% (Overheat)</p>
+                        <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                            <div class="h-full bg-orange-500 rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-[10px] font-medium text-gray-600 mb-1">Gudang B · 99%</p>
+                        <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C9185B] rounded-full" style="width: 99%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rekomendasi AI -->
+                <div class="bg-white rounded-[22px] p-3.5 text-gray-900 shadow-md space-y-2">
+                    <h3 class="font-display font-extrabold text-xs text-gray-900">Rekomendasi AI</h3>
+                    <p class="text-[10px] text-gray-600 leading-relaxed">
+                        1. <span class="font-bold text-gray-800">APD & Ergonomi:</span> Pasang rambu dan rak helm di pintu masuk Assembly A Zona 3 serta jadwalkan peregangan berkala di Conveyor Bay 2.
+                    </p>
+                    <p class="text-[10px] text-gray-600 leading-relaxed">
+                        2. <span class="font-bold text-orange-700">Prediksi Risiko Mesin:</span> Mesin Las CNC #02 di Welding Area mencapai suhu <span class="font-bold">94°C</span>. Aktifkan siklus pendinginan otomatis 15 menit setiap 3 jam operasi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Floating Bottom Nav -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white rounded-full p-1.5 shadow-xl flex items-center justify-between">
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Beranda</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center">
+                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Pantau</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full text-gray-500 flex flex-col items-center relative">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-semibold">Alert</span>
+                    <span class="absolute top-1 right-4 w-3.5 h-3.5 rounded-full bg-[#C9185B] text-white text-[8px] font-extrabold flex items-center justify-center">3</span>
+                </div>
+                <div class="flex-1 py-1.5 rounded-full bg-softpink text-[#C9185B] flex flex-col items-center">
+                    <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                    <span class="text-[9px] font-bold">Laporan</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
