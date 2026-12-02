@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLINDSPOT - Predictive Safety in Smart Industry</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        magenta: {
+                            top: '#D81B60',
+                            mid: '#B81455',
+                            bottom: '#880E4F',
+                            pill: '#C9185B',
+                        },
+                        softpink: {
+                            DEFAULT: '#FCE4EC',
+                            light: '#FFF0F5',
+                            bar: '#F8BBD0',
+                        },
+                        cctv: '#2D3436',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #D81B60 0%, #AD1457 52%, #880E4F 100%);
+            min-height: 100vh;
+        }
+
+        .app-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .app-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .app-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 9999px;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(250%); }
+        }
+        .cctv-scanline {
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.08), transparent);
+            animation: scanline 3.5s linear infinite;
+        }
+
+        @keyframes floatBot {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        .bot-float {
+            animation: floatBot 2.8s ease-in-out infinite;
+        }
+
+        .screen-fade {
+            animation: fadeSlide 0.22s ease-out forwards;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Main Full-Screen Container -->
+    <div class="w-full max-w-xl mx-auto flex-1 flex flex-col relative">
+
+        <!-- ================= 1. LAYAR LOGIN ================= -->
+        <section id="view-login" class="flex-1 flex flex-col justify-center px-6 py-10 screen-fade">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h1 class="font-display font-extrabold text-[34px] tracking-tight text-white leading-tight">BLINDSPOT</h1>
+                    <p class="text-[13px] text-white/90 mt-1 font-normal">Pantau keselamatan kerja dengan AI.</p>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-2 rounded-2xl text-right shrink-0">
+                    <p class="text-[11px] font-bold text-white live-wib-clock">--:--:-- WIB</p>
+                    <p class="text-[9px] text-white/80 live-wib-date">--</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[26px] p-6 text-gray-900 shadow-xl">
+                <h2 class="font-display font-bold text-lg text-gray-900 mb-4">Masuk</h2>
+
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-500 mb-1">ID pengguna atau nama lengkap</label>
+                        <input type="text" id="input-userid" placeholder="Contoh: OP-100 atau Marcello Este Camarro" required
+                            class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-white text-gray-800 text-xs font-medium focus:outline-none focus:border-magenta-top focus:ring-2 focus:ring-pink-200 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-500 mb-1">Kata sandi</label>
+                        <input type="password" id="input-password" placeholder="Masukkan kata sandi" required
+                            class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-white text-gray-800 text-xs font-medium focus:outline-none focus:border-magenta-top focus:ring-2 focus:ring-pink-200 transition">
+                    </div>
+
+                    <div id="login-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-[11px] text-red-700 font-medium"></div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full py-3 rounded-full bg-[#C9185B] hover:bg-[#AD1457] active:scale-[0.99] text-white font-bold text-xs shadow-md transition">
+                            Masuk
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <button type="button" onclick="showToast('Silakan hubungi Admin HSE untuk reset kata sandi.', 'info')"
+                        class="text-[11px] text-gray-400 hover:text-magenta-top transition">
+                        Lupa kata sandi?
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= WRAPPER UTAMA DASHBOARD (BERANDA, PANTAU, ALERT, LAPORAN) ================= -->
+        <div id="view-main" class="hidden flex-1 flex flex-col w-full overflow-x-hidden">
+
+            <div class="flex-1 app-scroll px-4 sm:px-5 pt-4 pb-28 w-full max-w-full">
+
+                <!-- ========== 3. LAYAR BERANDA ========== -->
+                <div id="tab-beranda" class="space-y-3.5 screen-fade w-full">
+                    <!-- Top Header Bar (Responsif & Rapi di Layar HP) -->
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <!-- Left: Camera Pill + Real-time Jakarta Clock -->
+                        <div class="flex items-center gap-1.5">
+                            <div onclick="switchTab('pantau')" class="cursor-pointer bg-white rounded-full px-2 py-1 flex items-center gap-1 shadow-md shrink-0">
+                                <span class="w-5 h-5 rounded-full bg-amber-400 text-white flex items-center justify-center">
+                                    <i data-lucide="video" class="w-3 h-3"></i>
+                                </span>
+                                <span class="text-[11px] font-extrabold text-gray-900">12</span>
+                                <span class="w-5 h-5 rounded-full bg-[#C9185B] text-white flex items-center justify-center">
+                                    <i data-lucide="plus" class="w-3 h-3"></i>
+                                </span>
+                            </div>
+
+                            <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-full px-2.5 py-1 text-[10px] font-bold text-white live-wib-clock whitespace-nowrap shrink-0">
+                                --:--:-- WIB
+                            </div>
+                        </div>
+
+                        <!-- Right: Locked Role Badge + Logout Button -->
+                        <div class="flex items-center gap-1.5 ml-auto">
+                            <div title="Peran terkunci sesuai akun login"
+                                class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 max-w-[135px] sm:max-w-none">
+                                <i data-lucide="lock" class="w-3 h-3 text-pink-200 shrink-0"></i>
+                                <span id="header-role-badge" class="truncate">Operator K3 · OP-101</span>
+                            </div>
+
+                            <button onclick="logoutUser()" title="Keluar dari akun"
+                                class="bg-white text-[#C9185B] hover:bg-pink-50 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-md flex items-center gap-1 transition shrink-0">
+                                <i data-lucide="log-out" class="w-3 h-3"></i>
+                                <span>Keluar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Greeting Card + Cute White Robot Mascot -->
+                    <div class="flex items-center justify-between gap-2.5 pt-0.5 w-full">
+                        <div class="flex-1 bg-white rounded-[22px] p-3.5 text-gray-900 shadow-md flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-full bg-[#F8BBD0] text-[#C9185B] flex items-center justify-center shrink-0">
+                                <i data-lucide="user-check" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="greeting-user-name" class="font-display font-extrabold text-sm text-gray-900 truncate">Halo, Sandi Sultan!</h3>
+                                <p id="greeting-user-zone" class="text-[11px] text-[#C9185B] font-semibold truncate mt-0.5">Zona: Semua Kamera (Monitoring)</p>
+                                <p class="text-[10px] text-gray-400 leading-tight mt-0.5 truncate">Semangat jaga keselamatan kerja hari ini</p>
+                            </div>
+                        </div>
+
+                        <!-- Cute Robot SVG Mascot -->
+                        <div class="bot-float shrink-0 w-13 h-15 flex items-center justify-center">
+                            <svg viewBox="0 0 80 92" class="w-13 h-15 drop-shadow-md">
+                                <line x1="40" y1="6" x2="40" y2="15" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="40" cy="5" r="3.5" fill="#7DD3FC"/>
+                                <rect x="10" y="24" width="6" height="12" rx="3" fill="#E2E8F0"/>
+                                <rect x="64" y="24" width="6" height="12" rx="3" fill="#E2E8F0"/>
+                                <rect x="15" y="14" width="50" height="32" rx="14" fill="#FFFFFF"/>
+                                <rect x="21" y="20" width="38" height="20" rx="9" fill="#1E293B"/>
+                                <circle cx="32" cy="30" r="4" fill="#38BDF8"/>
+                                <circle cx="48" cy="30" r="4" fill="#38BDF8"/>
+                                <circle cx="33" cy="28.5" r="1.2" fill="#FFFFFF"/>
+                                <circle cx="49" cy="28.5" r="1.2" fill="#FFFFFF"/>
+                                <rect x="23" y="49" width="34" height="26" rx="11" fill="#FFFFFF"/>
+                                <circle cx="40" cy="61" r="5" fill="#FCE4EC"/>
+                                <circle cx="40" cy="61" r="2.5" fill="#D81B60"/>
+                                <rect x="13" y="51" width="7" height="16" rx="3.5" fill="#F1F5F9"/>
+                                <rect x="60" y="51" width="7" height="16" rx="3.5" fill="#F1F5F9"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Glassmorphism Card: Skor Kepatuhan APD & Keselamatan -->
+                    <div class="rounded-[24px] p-4 bg-white/15 backdrop-blur-md border border-white/25 shadow-lg flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] text-white/90 font-medium">Skor kepatuhan APD</p>
+                            <p id="beranda-score" class="font-display font-extrabold text-[36px] text-white leading-none my-1">96%</p>
+                            <p class="text-[11px] text-white/85">
+                                <span id="beranda-patuh">15 patuh</span> · <span id="beranda-tidak-patuh">3 anomali aktif</span>
+                            </p>
+                            <button onclick="switchTab('alert')"
+                                class="mt-2.5 px-4 py-1.5 rounded-full bg-white hover:bg-pink-50 text-[#C9185B] font-bold text-[11px] shadow-sm transition active:scale-95">
+                                + Lihat alert
+                            </button>
+                        </div>
+
+                        <div class="w-16 h-16 rounded-full bg-amber-400/25 border-2 border-amber-300/70 flex items-center justify-center shrink-0 shadow-inner">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-white shadow">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2-Column Stat Cards: Alert Aktif & Kamera Aktif -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div onclick="switchTab('alert')" title="Klik untuk melihat & menangani alert aktif"
+                            class="cursor-pointer bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md hover:ring-2 hover:ring-pink-200 transition">
+                            <div class="flex items-center justify-between">
+                                <p class="text-[11px] font-semibold text-gray-500">Alert aktif</p>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#C9185B]"></i>
+                            </div>
+                            <p id="beranda-alert-num" class="font-display font-extrabold text-2xl text-gray-900 mt-0.5">3</p>
+                            <p id="beranda-alert-sub" class="text-[10px] text-gray-400 mt-0.5 mb-2">perlu tindakan</p>
+                            <div class="w-full h-1.5 bg-softpink rounded-full overflow-hidden">
+                                <div id="beranda-alert-bar" class="h-full bg-[#C9185B] rounded-full transition-all" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div onclick="switchTab('pantau')" class="cursor-pointer bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md hover:ring-2 hover:ring-pink-200 transition">
+                            <p class="text-[11px] font-semibold text-gray-500">Kamera aktif</p>
+                            <p class="font-display font-extrabold text-2xl text-gray-900 mt-0.5">12/12</p>
+                            <p class="text-[10px] text-emerald-600 font-medium mt-0.5 mb-2">AI & Thermal online</p>
+                            <div class="w-full h-1.5 bg-softpink rounded-full overflow-hidden">
+                                <div class="h-full bg-[#C9185B] rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zona Dipantau Card -->
+                    <div onclick="switchTab('pantau')" class="cursor-pointer bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md flex items-center gap-3 hover:ring-2 hover:ring-pink-200 transition">
+                        <div class="w-10 h-10 rounded-2xl bg-softpink text-[#C9185B] flex items-center justify-center shrink-0">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] font-semibold text-gray-400">Zona dipantau</p>
+                            <h4 class="font-display font-extrabold text-sm text-gray-900 truncate">Assembly A Zona 3</h4>
+                            <div class="w-full h-1.5 bg-softpink rounded-full overflow-hidden my-1.5">
+                                <div id="beranda-zona-bar" class="h-full bg-[#C9185B] rounded-full transition-all" style="width: 91%"></div>
+                            </div>
+                            <p id="beranda-zona-sub" class="text-[10px] text-gray-500">Kepatuhan 91% · 1 pelanggaran</p>
+                        </div>
+                    </div>
+
+                    <!-- 2-Column Insight & Perlu Tindakan -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md">
+                            <h4 class="font-display font-extrabold text-[11px] text-gray-900 mb-1">Insight hari ini</h4>
+                            <p class="text-[10px] text-gray-600 leading-snug">
+                                Pelanggaran APD helm & <span class="font-bold text-orange-600">suhu mesin CNC #02 (94°C)</span> terdeteksi.
+                            </p>
+                        </div>
+
+                        <div onclick="switchTab('alert')" class="cursor-pointer bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md hover:ring-2 hover:ring-pink-200 transition">
+                            <h4 class="font-display font-extrabold text-[11px] text-gray-900 mb-1">Perlu tindakan</h4>
+                            <p id="beranda-tindakan-text" class="text-[10px] text-gray-600 leading-snug">
+                                <span class="font-bold text-gray-900">3 kasus</span> aktif (APD, postur & overheat mesin).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Hari Tanpa Insiden Card -->
+                    <div class="bg-white rounded-[20px] px-4 py-3 text-gray-900 shadow-md flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-[11px] text-gray-800 leading-tight max-w-[70px]">Hari tanpa insiden</span>
+                        
+                        <div class="flex items-center gap-1.5">
+                            <div class="flex flex-col items-center gap-0.5">
+                                <span class="text-[8px] font-bold text-gray-400">S</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                            </div>
+                            <div class="flex flex-col items-center gap-0.5">
+                                <span class="text-[8px] font-bold text-gray-400">S</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                            </div>
+                            <div class="flex flex-col items-center gap-0.5">
+                                <span class="text-[8px] font-bold text-gray-400">R</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                            </div>
+                            <div class="flex flex-col items-center gap-0.5">
+                                <span class="text-[8px] font-bold text-gray-400">K</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                            </div>
+                            <div class="flex flex-col items-center gap-0.5">
+                                <span class="text-[8px] font-bold text-gray-400">J</span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                            </div>
+                            <div class="flex flex-col items-center gap-0.5">
+                                <span class="text-[8px] font-bold text-gray-400">S</span>
+                                <span class="w-4 h-4 rounded-full border border-pink-200 bg-white"></span>
+                            </div>
+                            <div class="flex flex-col items-center gap-0.5">
+                                <span class="text-[8px] font-bold text-gray-400">M</span>
+                                <span class="w-4 h-4 rounded-full border border-pink-200 bg-white"></span>
+                            </div>
+                        </div>
+
+                        <span class="font-display font-extrabold text-xs text-gray-800">5/7</span>
+                    </div>
+                </div>
+
+                <!-- ========== 4. LAYAR PANTAU LIVE ========== -->
+                <div id="tab-pantau" class="hidden space-y-3.5 screen-fade">
+                    <div class="flex items-center justify-between pt-1">
+                        <h2 class="font-display font-extrabold text-xl text-white">Pantau live</h2>
+                        <span class="bg-white/15 border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold text-white live-wib-clock">--:--:-- WIB</span>
+                    </div>
+
+                    <!-- Main CCTV Card -->
+                    <div class="bg-white rounded-[24px] p-3.5 text-gray-900 shadow-lg">
+                        <div class="relative w-full h-52 bg-cctv rounded-[18px] overflow-hidden select-none">
+                            <div class="cctv-scanline absolute inset-0 pointer-events-none"></div>
+
+                            <!-- Top Left Camera Pill -->
+                            <div class="absolute top-2.5 left-2.5 bg-black/65 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[10px] font-semibold z-10 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                                <span id="pantau-cam-title">CAM 1 · Assembly A Zona 3</span>
+                            </div>
+
+                            <!-- Live Clock inside CCTV -->
+                            <div class="absolute top-2.5 right-2.5 bg-black/55 text-white/90 px-2 py-0.5 rounded text-[9px] font-mono z-10 live-wib-clock">
+                                --:--:-- WIB
+                            </div>
+
+                            <!-- Bounding Boxes Container (Rendered Dynamically for Worker / Posture / Machine Thermal) -->
+                            <div id="pantau-boxes-area" class="absolute inset-0 flex items-center justify-around px-5 pt-9 pb-3"></div>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-2.5 px-1">
+                            <p id="pantau-cam-summary" class="text-[11px] text-gray-600 font-medium">
+                                3 pekerja terdeteksi · 1 pelanggaran
+                            </p>
+                            <button id="pantau-inspect-btn" onclick="inspectSelectedCamAlert()"
+                                class="text-[11px] font-bold text-[#C9185B] hover:underline">
+                                Tindak lanjuti →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2x2 Grid Kamera Lainnya (CAM 2, CAM 3, CAM 4, CAM 5) -->
+                    <div id="pantau-cam-grid" class="grid grid-cols-2 gap-3"></div>
+
+                    <div class="text-center pt-1">
+                        <button onclick="selectCamera('CAM 1')" class="text-[11px] text-white/80 hover:text-white underline underline-offset-4">
+                            Fokus ke CAM 1 · Assembly A Zona 3
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========== 5. LAYAR DETAIL ALERT ========== -->
+                <div id="tab-alert" class="hidden space-y-3.5 screen-fade">
+                    <div class="flex items-center justify-between pt-1">
+                        <div>
+                            <h2 class="font-display font-extrabold text-xl text-white leading-tight">Detail alert</h2>
+                            <p class="text-[11px] text-white/85">Peran aktif: <span id="alert-active-role-label" class="font-bold underline">Operator K3</span></p>
+                        </div>
+                        <span class="bg-white/15 border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold text-white live-wib-clock">--:--:-- WIB</span>
+                    </div>
+
+                    <!-- Daftar 3 Kasus Alert (APD, Postur, & Mesin Overheat) -->
+                    <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-[22px] p-3">
+                        <div class="flex items-center justify-between mb-2 px-1">
+                            <p class="text-[11px] font-bold text-white">Antrean Kasus (<span id="alert-queue-count">3 aktif</span>)</p>
+                            <p class="text-[10px] text-white/80">Klik untuk pilih kasus</p>
+                        </div>
+                        <div id="alert-selector-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+                    </div>
+
+                    <!-- Alert Snapshot Card -->
+                    <div class="bg-white rounded-[24px] p-3.5 text-gray-900 shadow-lg">
+                        <div class="relative w-full h-44 bg-cctv rounded-[18px] overflow-hidden">
+                            <div id="alert-cam-header" class="absolute top-2.5 left-2.5 bg-black/60 text-white px-2.5 py-1 rounded-full text-[10px] font-semibold">
+                                --:-- WIB · Assembly A Zona 3
+                            </div>
+
+                            <div id="alert-snapshot-visual" class="absolute inset-0 flex items-center justify-center pt-7">
+                                <!-- Dynamic bounding box (Worker or Machine Thermal) -->
+                            </div>
+                        </div>
+
+                        <div class="mt-3 px-1 flex items-start justify-between gap-2">
+                            <div>
+                                <h3 id="alert-worker-title" class="font-display font-extrabold text-[17px] text-gray-900">Pekerja ID 147</h3>
+                                <p id="alert-worker-desc" class="text-[11px] text-gray-500 mt-0.5">Helm tidak dipakai · CAM 1</p>
+                                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                                    <span id="alert-badge-pill" class="inline-block px-3 py-1 rounded-full bg-red-700 text-white text-[10px] font-bold">
+                                        ALERT · Baru
+                                    </span>
+                                    <span id="alert-category-pill" class="inline-block px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-[10px] font-semibold">
+                                        PPE Detector
+                                    </span>
+                                </div>
+                            </div>
+                            <span id="alert-cam-chip" class="px-2.5 py-1 rounded-full bg-softpink text-[#C9185B] text-[10px] font-extrabold shrink-0">
+                                CAM 1
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Tindakan Card (Role-Based Access Control) -->
+                    <div class="bg-white rounded-[24px] p-3.5 text-gray-900 shadow-md space-y-2.5">
+                        <div class="flex items-center justify-between px-1">
+                            <p class="text-[11px] font-semibold text-gray-500">Tindakan (<span id="rbac-role-hint">Wewenang Operator K3</span>)</p>
+                            <span id="rbac-user-chip" class="text-[10px] font-bold text-[#C9185B]">OP-101</span>
+                        </div>
+
+                        <!-- Dynamic Action Buttons Based on Role -->
+                        <div id="rbac-actions-container" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Riwayat Card -->
+                    <div class="bg-white rounded-[24px] p-3.5 text-gray-900 shadow-md">
+                        <p class="text-[11px] font-semibold text-gray-500 mb-2.5 px-1">Riwayat</p>
+                        <div id="riwayat-container" class="space-y-2 text-[11px] px-1"></div>
+                    </div>
+                </div>
+
+                <!-- ========== 6. LAYAR LAPORAN KESELAMATAN ========== -->
+                <div id="tab-laporan" class="hidden space-y-3.5 screen-fade">
+                    <div class="flex items-center justify-between pt-1">
+                        <h2 class="font-display font-extrabold text-xl text-white">Laporan keselamatan</h2>
+                        <span class="bg-white/15 border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold text-white live-wib-clock">--:--:-- WIB</span>
+                    </div>
+
+                    <!-- Top 2 Metric Cards -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white rounded-[22px] p-4 text-gray-900 shadow-md">
+                            <p class="text-[11px] font-semibold text-gray-500">Skor minggu ini</p>
+                            <p id="laporan-score-text" class="font-display font-extrabold text-[28px] text-gray-900 mt-1 leading-none">96%</p>
+                        </div>
+                        <div class="bg-white rounded-[22px] p-4 text-gray-900 shadow-md">
+                            <p class="text-[11px] font-semibold text-gray-500">Kasus ditutup</p>
+                            <p id="laporan-kasus-text" class="font-display font-extrabold text-[28px] text-gray-900 mt-1 leading-none">9/12</p>
+                        </div>
+                    </div>
+
+                    <!-- Kepatuhan & Keamanan Per Zona Card -->
+                    <div class="bg-white rounded-[24px] p-4 text-gray-900 shadow-md space-y-3">
+                        <h3 class="font-display font-extrabold text-xs text-gray-900">Kepatuhan & keamanan per zona</h3>
+
+                        <div>
+                            <p id="laporan-z1-label" class="text-[10px] font-medium text-gray-600 mb-1">Assembly A Zona 3 · 91%</p>
+                            <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                                <div id="laporan-z1-bar" class="h-full bg-[#C9185B] rounded-full transition-all" style="width: 91%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p id="laporan-z2-label" class="text-[10px] font-medium text-gray-600 mb-1">Conveyor Bay 2 · 94%</p>
+                            <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                                <div id="laporan-z2-bar" class="h-full bg-[#C9185B] rounded-full transition-all" style="width: 94%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p id="laporan-z4-label" class="text-[10px] font-medium text-gray-600 mb-1">Welding Area (Mesin CNC #02) · 88% (Overheat)</p>
+                            <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                                <div id="laporan-z4-bar" class="h-full bg-orange-500 rounded-full transition-all" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-[10px] font-medium text-gray-600 mb-1">Gudang B · 99%</p>
+                            <div class="w-full h-2 bg-softpink rounded-full overflow-hidden">
+                                <div class="h-full bg-[#C9185B] rounded-full" style="width: 99%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rekomendasi AI Card -->
+                    <div class="bg-white rounded-[24px] p-4 text-gray-900 shadow-md space-y-2">
+                        <h3 class="font-display font-extrabold text-xs text-gray-900">Rekomendasi AI</h3>
+                        <p class="text-[11px] text-gray-600 leading-relaxed">
+                            1. <span class="font-bold text-gray-800">APD & Ergonomi:</span> Pasang rambu dan rak helm di pintu masuk Assembly A Zona 3 serta jadwalkan peregangan berkala di Conveyor Bay 2.
+                        </p>
+                        <p class="text-[11px] text-gray-600 leading-relaxed">
+                            2. <span class="font-bold text-orange-700">Prediksi Risiko Mesin:</span> Mesin Las CNC #02 di Welding Area mencapai suhu <span class="font-bold">94°C</span>. Aktifkan siklus pendinginan otomatis 15 menit setiap 3 jam operasi dan periksa sistem sirkulasi coolant.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= FLOATING WHITE PILL BOTTOM NAVIGATION ================= -->
+            <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2.5rem)] max-w-[536px] bg-white rounded-full p-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.28)] flex items-center justify-between z-40">
+                <button onclick="switchTab('beranda')" data-tab="beranda"
+                    class="bottom-tab-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 transition bg-softpink text-[#C9185B]">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-bold">Beranda</span>
+                </button>
+
+                <button onclick="switchTab('pantau')" data-tab="pantau"
+                    class="bottom-tab-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 transition text-gray-500 hover:text-[#C9185B]">
+                    <i data-lucide="video" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-semibold">Pantau</span>
+                </button>
+
+                <button onclick="switchTab('alert')" data-tab="alert"
+                    class="bottom-tab-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 transition text-gray-500 hover:text-[#C9185B] relative">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-semibold">Alert</span>
+                    <span id="nav-alert-badge" class="absolute top-1.5 right-6 min-w-[16px] h-4 px-1 rounded-full bg-[#C9185B] text-white text-[9px] font-extrabold flex items-center justify-center">3</span>
+                </button>
+
+                <button onclick="switchTab('laporan')" data-tab="laporan"
+                    class="bottom-tab-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 transition text-gray-500 hover:text-[#C9185B]">
+                    <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-semibold">Laporan</span>
+                </button>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- ================= INTERACTIVE JAVASCRIPT ================= -->
+    <script>
+        // Helper: Real-time Jakarta (WIB / Asia/Jakarta) Time & Date
+        function getJakartaTime(withSeconds = false) {
+            const now = new Date();
+            const options = {
+                timeZone: 'Asia/Jakarta',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            };
+            if (withSeconds) options.second = '2-digit';
+            return new Intl.DateTimeFormat('id-ID', options).format(now).replace(/\./g, ':');
+        }
+
+        function getJakartaDate() {
+            return new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta',
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            }).format(new Date());
+        }
+
+        function startJakartaClock() {
+            const updateClocks = () => {
+                const timeStr = `${getJakartaTime(true)} WIB`;
+                const dateStr = getJakartaDate();
+                document.querySelectorAll('.live-wib-clock').forEach(el => el.textContent = timeStr);
+                document.querySelectorAll('.live-wib-date').forEach(el => el.textContent = dateStr);
+            };
+            updateClocks();
+            setInterval(updateClocks, 1000);
+        }
+
+        const initWib = getJakartaTime(false);
+
+        // Database 31 Akun Terdaftar (Terkunci Sistem)
+        const USERS_DB = [
+            { user_id: 'OP-101', nama_lengkap: 'Sandi Sultan', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Semua Kamera (Monitoring)' },
+            { user_id: 'MGR-301', nama_lengkap: 'Luthfia Alvaira Putri', role: 'manajer', roleLabel: 'Manajer', zona: 'Seluruh Pabrik (Analitik)' },
+            { user_id: 'MGR-302', nama_lengkap: 'Salma Yumna Muslimah', role: 'manajer', roleLabel: 'Manajer', zona: 'Seluruh Pabrik (Analitik)' },
+            { user_id: 'SPV-201', nama_lengkap: 'Tria Indah Pertiwi', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Assembly A & Conveyor Bay' },
+            { user_id: 'OP-102', nama_lengkap: 'Muhammad Fauzi Ilham', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Semua Kamera (Monitoring)' },
+            { user_id: 'OP-103', nama_lengkap: 'Arkan Dwi Saputra', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Warehouse & Loading Dock' },
+            { user_id: 'SPV-202', nama_lengkap: 'Naura Azzahra', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Production Line B' },
+            { user_id: 'OP-104', nama_lengkap: 'Reyhan Alfarizi', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Packaging Area' },
+            { user_id: 'OP-105', nama_lengkap: 'Keisya Putri Ramadhani', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Assembly A' },
+            { user_id: 'MGR-303', nama_lengkap: 'Aditya Pratama Wijaya', role: 'manajer', roleLabel: 'Manajer', zona: 'Seluruh Pabrik (Analitik)' },
+            { user_id: 'SPV-203', nama_lengkap: 'Aulia Rahma Safitri', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Warehouse & Loading Dock' },
+            { user_id: 'OP-106', nama_lengkap: 'Farel Rizky Maulana', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Production Line B' },
+            { user_id: 'OP-107', nama_lengkap: 'Citra Maharani', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Semua Kamera (Monitoring)' },
+            { user_id: 'SPV-204', nama_lengkap: 'Naufal Akbar', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Packaging Area' },
+            { user_id: 'OP-108', nama_lengkap: 'Zahra Aisyah Putri', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Assembly A' },
+            { user_id: 'MGR-304', nama_lengkap: 'Rafael Althaf', role: 'manajer', roleLabel: 'Manajer', zona: 'Seluruh Pabrik (Analitik)' },
+            { user_id: 'OP-109', nama_lengkap: 'Daffa Al Ghifari', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Warehouse & Loading Dock' },
+            { user_id: 'SPV-205', nama_lengkap: 'Amanda Kirana', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Production Line B' },
+            { user_id: 'OP-110', nama_lengkap: 'Zidan Ramadhan', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Semua Kamera (Monitoring)' },
+            { user_id: 'OP-111', nama_lengkap: 'Tiara Anindya', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Packaging Area' },
+            { user_id: 'MGR-305', nama_lengkap: 'Farhan Alvaro', role: 'manajer', roleLabel: 'Manajer', zona: 'Seluruh Pabrik (Analitik)' },
+            { user_id: 'SPV-206', nama_lengkap: 'Nabila Khairunnisa', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Assembly A & Conveyor Bay' },
+            { user_id: 'OP-112', nama_lengkap: 'Raka Mahendra', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Production Line B' },
+            { user_id: 'OP-113', nama_lengkap: 'Freya Oktaviani', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Warehouse & Loading Dock' },
+            { user_id: 'SPV-207', nama_lengkap: 'Ghazi Alfaruq', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Packaging Area' },
+            { user_id: 'OP-114', nama_lengkap: 'Alya Syakira', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Semua Kamera (Monitoring)' },
+            { user_id: 'MGR-306', nama_lengkap: 'Kenzo Aditya', role: 'manajer', roleLabel: 'Manajer', zona: 'Seluruh Pabrik (Analitik)' },
+            { user_id: 'OP-115', nama_lengkap: 'Vino Pratama', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Assembly A' },
+            { user_id: 'SPV-208', nama_lengkap: 'Shakira Febriani', role: 'supervisor', roleLabel: 'Supervisor', zona: 'Production Line B' },
+            { user_id: 'OP-116', nama_lengkap: 'Mikhael Andrian', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Warehouse & Loading Dock' },
+            { user_id: 'OP-117', nama_lengkap: 'Ayu Puspa Wirani', role: 'operator_k3', roleLabel: 'Operator K3', zona: 'Packaging Area' }
+        ];
+
+        // Centralized State: Includes Worker APD, Ergonomic Posture, and Machine Overheat Anomaly
+        const appState = {
+            currentUser: USERS_DB[0],
+            role: 'Operator K3',
+            selectedCam: 'CAM 1',
+            selectedAlertId: 'ALT-001',
+            closedBase: 9,
+            totalCases: 12,
+            alerts: [
+                {
+                    id: 'ALT-001',
+                    type: 'worker',
+                    category: 'PPE Detector',
+                    cam: 'CAM 1',
+                    zone: 'Assembly A Zona 3',
+                    subjectTitle: 'Pekerja ID 147',
+                    violation: 'Helm tidak dipakai',
+                    boxLabel: 'Helm tidak ada',
+                    detectedAt: initWib,
+                    warningSent: false,
+                    resolved: false,
+                    history: [
+                        { time: initWib, text: 'Terdeteksi oleh CAM 1 (YOLOv8 PPE)' },
+                        { time: initWib, text: 'Notifikasi dikirim ke dashboard' }
+                    ]
+                },
+                {
+                    id: 'ALT-002',
+                    type: 'worker',
+                    category: 'Posture Guard',
+                    cam: 'CAM 2',
+                    zone: 'Conveyor Bay 2',
+                    subjectTitle: 'Pekerja ID 208',
+                    violation: 'Postur membungkuk berisiko (48°)',
+                    boxLabel: 'Postur berisiko',
+                    detectedAt: initWib,
+                    warningSent: false,
+                    resolved: false,
+                    history: [
+                        { time: initWib, text: 'Terdeteksi oleh CAM 2 (MediaPipe Pose)' },
+                        { time: initWib, text: 'Notifikasi dikirim ke dashboard' }
+                    ]
+                },
+                {
+                    id: 'ALT-003',
+                    type: 'machine',
+                    category: 'Machine Hazard · Thermal',
+                    cam: 'CAM 4',
+                    zone: 'Welding Area',
+                    subjectTitle: 'Mesin Las CNC #02',
+                    violation: 'Suhu mesin overheat 94°C (Batas 75°C)',
+                    boxLabel: 'Overheat 94°C',
+                    safeLabel: 'Suhu Normal 62°C',
+                    detectedAt: initWib,
+                    warningSent: false,
+                    resolved: false,
+                    history: [
+                        { time: initWib, text: 'Anomali termal terdeteksi oleh CAM 4 (94°C)' },
+                        { time: initWib, text: 'Peringatan dini overheat dikirim' }
+                    ]
+                }
+            ],
+            cameras: [
+                { id: 'CAM 1', zone: 'Assembly A Zona 3', mode: 'worker', totalObjects: 3 },
+                { id: 'CAM 2', zone: 'Conveyor Bay 2', mode: 'worker', totalObjects: 2 },
+                { id: 'CAM 3', zone: 'Gudang B', mode: 'worker', totalObjects: 2 },
+                { id: 'CAM 4', zone: 'Welding Area', mode: 'machine', machineName: 'Mesin Las CNC #02' },
+                { id: 'CAM 5', zone: 'Loading Dock', mode: 'worker', totalObjects: 3 }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            startJakartaClock();
+            syncAllUI();
+            lucide.createIcons();
+        });
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const rawIdentifier = document.getElementById('input-userid').value.trim().toLowerCase();
+            const password = document.getElementById('input-password').value.trim();
+            const errBox = document.getElementById('login-error-box');
+
+            errBox.classList.add('hidden');
+
+            if (!rawIdentifier) {
+                errBox.textContent = 'Mohon masukkan ID pengguna atau nama lengkap Anda.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (password.length < 4) {
+                errBox.textContent = 'Kata sandi minimal 4 karakter.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            // Cari berdasarkan ID pengguna ATAU nama lengkap (case-insensitive)
+            const matchedUser = USERS_DB.find(u =>
+                u.user_id.toLowerCase() === rawIdentifier ||
+                u.nama_lengkap.toLowerCase() === rawIdentifier
+            );
+
+            if (!matchedUser) {
+                errBox.textContent = 'ID pengguna atau nama lengkap tidak ditemukan dalam sistem BLINDSPOT.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            appState.currentUser = matchedUser;
+            appState.role = matchedUser.roleLabel;
+
+            document.getElementById('greeting-user-name').textContent = `Halo, ${matchedUser.nama_lengkap}!`;
+            document.getElementById('greeting-user-zone').textContent = `Zona: ${matchedUser.zona}`;
+            document.getElementById('header-role-badge').textContent = `${matchedUser.roleLabel} · ${matchedUser.user_id}`;
+
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-main').classList.remove('hidden');
+            switchTab('beranda');
+            showToast(`Berhasil masuk sebagai ${matchedUser.nama_lengkap} (${matchedUser.roleLabel})`, 'success');
+        }
+
+        function logoutUser() {
+            document.getElementById('input-password').value = '';
+            document.getElementById('login-error-box').classList.add('hidden');
+            document.getElementById('view-main').classList.add('hidden');
+            document.getElementById('view-login').classList.remove('hidden');
+            showToast('Anda telah keluar dari sesi.', 'info');
+            lucide.createIcons();
+        }
+
+        function switchTab(tabName) {
+            ['beranda', 'pantau', 'alert', 'laporan'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
+                const label = btn.querySelector('span');
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('bg-softpink', 'text-[#C9185B]');
+                    btn.classList.remove('text-gray-500');
+                    label.classList.add('font-bold');
+                    label.classList.remove('font-semibold');
+                } else {
+                    btn.classList.remove('bg-softpink', 'text-[#C9185B]');
+                    btn.classList.add('text-gray-500');
+                    label.classList.remove('font-bold');
+                    label.classList.add('font-semibold');
+                }
+            });
+
+            syncAllUI();
+            lucide.createIcons();
+        }
+
+        function getActiveAlertsByCam(camId) {
+            return appState.alerts.filter(a => a.cam === camId && !a.resolved);
+        }
+
+        function openAlertById(alertId) {
+            appState.selectedAlertId = alertId;
+            switchTab('alert');
+        }
+
+        function selectCamera(camId) {
+            appState.selectedCam = camId;
+            renderPantauView();
+            const cam = appState.cameras.find(c => c.id === camId);
+            showToast(`Menampilkan ${cam.id} · ${cam.zone}`, 'info');
+        }
+
+        function inspectSelectedCamAlert() {
+            const camAlerts = getActiveAlertsByCam(appState.selectedCam);
+            if (camAlerts.length > 0) {
+                openAlertById(camAlerts[0].id);
+            } else {
+                switchTab('alert');
+            }
+        }
+
+        // Master Sync across all 6 screens
+        function syncAllUI() {
+            const activeAlerts = appState.alerts.filter(a => !a.resolved);
+            const resolvedCount = appState.alerts.filter(a => a.resolved).length;
+            const totalClosed = appState.closedBase + resolvedCount;
+
+            const cam1Violations = getActiveAlertsByCam('CAM 1').length;
+            const cam2Violations = getActiveAlertsByCam('CAM 2').length;
+            const cam4Violations = getActiveAlertsByCam('CAM 4').length;
+
+            // 1. Beranda Sync
+            const compliantCount = 15 + resolvedCount;
+            const anomalyCount = activeAlerts.length;
+            const complianceScore = Math.round((compliantCount / (compliantCount + anomalyCount)) * 100);
+
+            document.getElementById('beranda-score').textContent = `${complianceScore}%`;
+            document.getElementById('beranda-patuh').textContent = `${compliantCount} patuh`;
+            document.getElementById('beranda-tidak-patuh').textContent = anomalyCount > 0 ? `${anomalyCount} anomali aktif` : '0 anomali';
+
+            document.getElementById('beranda-alert-num').textContent = activeAlerts.length;
+            document.getElementById('beranda-alert-sub').textContent = activeAlerts.length > 0 ? 'perlu tindakan' : 'semua aman ✓';
+            document.getElementById('beranda-alert-bar').style.width = `${(activeAlerts.length / 3) * 100}%`;
+
+            // Nav Alert Badge
+            const navBadge = document.getElementById('nav-alert-badge');
+            if (activeAlerts.length > 0) {
+                navBadge.textContent = activeAlerts.length;
+                navBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+            }
+
+            // Zona Dipantau (Assembly A Zona 3)
+            const z1Compliance = cam1Violations === 0 ? 100 : 91;
+            document.getElementById('beranda-zona-bar').style.width = `${z1Compliance}%`;
+            document.getElementById('beranda-zona-sub').textContent = cam1Violations > 0
+                ? `Kepatuhan 91% · 1 pelanggaran`
+                : `Kepatuhan 100% · Aman`;
+
+            // Perlu Tindakan Card
+            const tindakanEl = document.getElementById('beranda-tindakan-text');
+            if (activeAlerts.length > 0) {
+                const labels = activeAlerts.map(a => a.type === 'machine' ? 'overheat mesin' : (a.cam === 'CAM 1' ? 'APD helm' : 'postur kerja'));
+                tindakanEl.innerHTML = `<span class="font-bold text-gray-900">${activeAlerts.length} kasus</span> aktif (${labels.join(', ')}).`;
+            } else {
+                tindakanEl.innerHTML = `<span class="font-bold text-emerald-700">0 kasus aktif.</span> Pekerja & mesin dalam kondisi aman.`;
+            }
+
+            // 2. Pantau Live Sync
+            renderPantauView();
+
+            // 3. Alert View Sync (with RBAC)
+            renderAlertView();
+
+            // 4. Laporan Sync
+            const weeklyScore = Math.min(100, 96 + resolvedCount);
+            const z2Compliance = cam2Violations === 0 ? 100 : 94;
+            const z4Compliance = cam4Violations === 0 ? 100 : 88;
+
+            document.getElementById('laporan-score-text').textContent = `${weeklyScore}%`;
+            document.getElementById('laporan-kasus-text').textContent = `${totalClosed}/${appState.totalCases}`;
+
+            document.getElementById('laporan-z1-label').textContent = `Assembly A Zona 3 · ${z1Compliance}%`;
+            document.getElementById('laporan-z1-bar').style.width = `${z1Compliance}%`;
+
+            document.getElementById('laporan-z2-label').textContent = `Conveyor Bay 2 · ${z2Compliance}%`;
+            document.getElementById('laporan-z2-bar').style.width = `${z2Compliance}%`;
+
+            const z4Label = document.getElementById('laporan-z4-label');
+            const z4Bar = document.getElementById('laporan-z4-bar');
+            if (cam4Violations > 0) {
+                z4Label.textContent = `Welding Area (Mesin CNC #02) · 88% (Overheat 94°C)`;
+                z4Bar.className = 'h-full bg-orange-500 rounded-full transition-all';
+                z4Bar.style.width = '88%';
+            } else {
+                z4Label.textContent = `Welding Area (Mesin CNC #02) · 100% (Suhu Normal 62°C)`;
+                z4Bar.className = 'h-full bg-[#C9185B] rounded-full transition-all';
+                z4Bar.style.width = '100%';
+            }
+        }
+
+        function renderPantauView() {
+            const cam = appState.cameras.find(c => c.id === appState.selectedCam) || appState.cameras[0];
+            const camViolations = getActiveAlertsByCam(cam.id);
+
+            document.getElementById('pantau-cam-title').textContent = `${cam.id} · ${cam.zone}`;
+
+            const summaryEl = document.getElementById('pantau-cam-summary');
+            const inspectBtn = document.getElementById('pantau-inspect-btn');
+            const boxArea = document.getElementById('pantau-boxes-area');
+
+            if (cam.mode === 'machine') {
+                // Machine Thermal Camera View (CAM 4)
+                const machineAlert = appState.alerts.find(a => a.cam === cam.id);
+                const isOverheat = machineAlert && !machineAlert.resolved;
+
+                if (isOverheat) {
+                    summaryEl.textContent = `${cam.machineName} · Bahaya Overheat (94°C)`;
+                    summaryEl.className = 'text-[11px] text-orange-600 font-bold';
+                    inspectBtn.classList.remove('hidden');
+
+                    boxArea.innerHTML = `
+                        <div onclick="openAlertById('${machineAlert.id}')" title="Klik untuk tindak lanjuti overheat mesin"
+                            class="cursor-pointer relative w-44 h-28 border-2 border-orange-500 bg-orange-500/15 rounded-lg flex flex-col items-center justify-center animate-pulse">
+                            <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-orange-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded shadow">
+                                Mesin Overheat 94°C
+                            </span>
+                            <i data-lucide="flame" class="w-7 h-7 text-orange-400 mb-1"></i>
+                            <span class="text-[10px] font-bold text-white">${cam.machineName}</span>
+                            <span class="text-[9px] text-orange-200">Batas aman: 75°C</span>
+                        </div>
+                    `;
+                } else {
+                    summaryEl.textContent = `${cam.machineName} · Suhu Normal (62°C) · Aman`;
+                    summaryEl.className = 'text-[11px] text-emerald-600 font-semibold';
+                    inspectBtn.classList.add('hidden');
+
+                    boxArea.innerHTML = `
+                        <div class="relative w-44 h-28 border-2 border-emerald-400 bg-emerald-500/10 rounded-lg flex flex-col items-center justify-center">
+                            <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-emerald-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded">
+                                Suhu Normal 62°C
+                            </span>
+                            <i data-lucide="cpu" class="w-7 h-7 text-emerald-400 mb-1"></i>
+                            <span class="text-[10px] font-bold text-white">${cam.machineName}</span>
+                            <span class="text-[9px] text-emerald-200">Pendinginan aktif · Aman</span>
+                        </div>
+                    `;
+                }
+            } else {
+                // Worker Detection Camera View (CAM 1, 2, 3, 5)
+                if (camViolations.length > 0) {
+                    summaryEl.textContent = `${cam.totalObjects} pekerja terdeteksi · ${camViolations.length} pelanggaran`;
+                    summaryEl.className = 'text-[11px] text-red-600 font-semibold';
+                    inspectBtn.classList.remove('hidden');
+                } else {
+                    summaryEl.textContent = `${cam.totalObjects} pekerja terdeteksi · Aman`;
+                    summaryEl.className = 'text-[11px] text-emerald-600 font-semibold';
+                    inspectBtn.classList.add('hidden');
+                }
+
+                let boxesHtml = '';
+                for (let i = 0; i < cam.totalObjects; i++) {
+                    const violation = camViolations[i];
+                    if (violation) {
+                        boxesHtml += `
+                            <div onclick="openAlertById('${violation.id}')" title="Klik untuk tindak lanjuti ${violation.subjectTitle}"
+                                class="cursor-pointer relative w-16 h-28 border border-red-500 animate-pulse">
+                                <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+                                    ${violation.boxLabel}
+                                </span>
+                            </div>
+                        `;
+                    } else {
+                        boxesHtml += `
+                            <div class="relative w-16 h-28 border border-emerald-400">
+                                <span class="absolute -top-4 left-0 bg-emerald-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">OK</span>
+                            </div>
+                        `;
+                    }
+                }
+                boxArea.innerHTML = boxesHtml;
+            }
+
+            // Render 2x2 Grid of Other Cameras (CAM 2, CAM 3, CAM 4, CAM 5)
+            const gridCameras = appState.cameras.filter(c => c.id !== 'CAM 1');
+            const gridEl = document.getElementById('pantau-cam-grid');
+            gridEl.innerHTML = gridCameras.map(c => {
+                const vCount = getActiveAlertsByCam(c.id).length;
+                const isSelected = appState.selectedCam === c.id;
+                let statusText = 'Aman';
+                let statusColor = 'text-emerald-600 font-semibold';
+                let dotColor = 'bg-emerald-500';
+
+                if (vCount > 0) {
+                    if (c.mode === 'machine') {
+                        statusText = 'Overheat 94°C';
+                        statusColor = 'text-orange-600 font-bold';
+                        dotColor = 'bg-orange-500 animate-ping';
+                    } else {
+                        statusText = `${vCount} pelanggaran`;
+                        statusColor = 'text-red-600 font-bold';
+                        dotColor = 'bg-red-500';
+                    }
+                }
+
+                return `
+                    <div onclick="selectCamera('${c.id}')"
+                        class="cursor-pointer bg-white rounded-[20px] p-3.5 text-gray-900 shadow-md transition ${isSelected ? 'ring-2 ring-amber-300' : 'hover:ring-2 hover:ring-pink-200'}">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[10px] font-semibold text-gray-400">${c.id}</p>
+                            <span class="w-2 h-2 rounded-full ${dotColor}"></span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-[13px] text-gray-900 mt-0.5">${c.zone}</h4>
+                        <p class="text-[11px] ${statusColor} mt-0.5">${statusText}</p>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderAlertView() {
+            const activeCount = appState.alerts.filter(a => !a.resolved).length;
+            document.getElementById('alert-queue-count').textContent = `${activeCount} aktif`;
+            document.getElementById('alert-active-role-label').textContent = `${appState.currentUser.nama_lengkap} (${appState.role})`;
+            document.getElementById('rbac-user-chip').textContent = appState.currentUser.user_id;
+
+            // Render Queue Selector Tabs
+            const selectorList = document.getElementById('alert-selector-list');
+            selectorList.innerHTML = appState.alerts.map(item => {
+                const isSelected = item.id === appState.selectedAlertId;
+                return `
+                    <button onclick="openAlertById('${item.id}')"
+                        class="text-left p-2.5 rounded-2xl transition border ${isSelected ? 'bg-white text-gray-900 border-white shadow-md' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C9185B]' : 'text-pink-200'}">${item.cam}</span>
+                            <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold ${item.resolved ? 'bg-emerald-100 text-emerald-700' : (item.type === 'machine' ? 'bg-orange-100 text-orange-700' : 'bg-red-100 text-red-700')}">
+                                ${item.resolved ? 'Selesai' : (item.warningSent ? 'Diteruskan' : 'Baru')}
+                            </span>
+                        </div>
+                        <p class="font-display font-bold text-[11px] truncate mt-1">${item.subjectTitle}</p>
+                        <p class="text-[9px] truncate ${isSelected ? 'text-gray-500' : 'text-white/80'}">${item.violation}</p>
+                    </button>
+                `;
+            }).join('');
+
+            // Render Selected Alert Detail
+            const current = appState.alerts.find(a => a.id === appState.selectedAlertId) || appState.alerts[0];
+
+            document.getElementById('alert-cam-header').textContent = `${current.detectedAt} WIB · ${current.zone}`;
+            document.getElementById('alert-worker-title').textContent = current.subjectTitle;
+            document.getElementById('alert-worker-desc').textContent = `${current.violation} · ${current.detectedAt} WIB`;
+            document.getElementById('alert-cam-chip').textContent = current.cam;
+            document.getElementById('alert-category-pill').textContent = current.category;
+
+            // Snapshot Visual (Machine vs Worker)
+            const snapEl = document.getElementById('alert-snapshot-visual');
+            if (current.type === 'machine') {
+                if (current.resolved) {
+                    snapEl.innerHTML = `
+                        <div class="relative w-44 h-28 border-2 border-emerald-400 bg-emerald-500/10 rounded-lg flex flex-col items-center justify-center">
+                            <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                                ${current.safeLabel} · Selesai
+                            </span>
+                            <i data-lucide="cpu" class="w-7 h-7 text-emerald-400 mb-1"></i>
+                            <span class="text-[10px] font-bold text-white">${current.subjectTitle}</span>
+                        </div>
+                    `;
+                } else {
+                    snapEl.innerHTML = `
+                        <div class="relative w-44 h-28 border-2 border-orange-500 bg-orange-500/15 rounded-lg flex flex-col items-center justify-center">
+                            <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-orange-600 text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                                ${current.boxLabel}
+                            </span>
+                            <i data-lucide="flame" class="w-7 h-7 text-orange-400 mb-1"></i>
+                            <span class="text-[10px] font-bold text-white">${current.subjectTitle}</span>
+                        </div>
+                    `;
+                }
+            } else {
+                if (current.resolved) {
+                    snapEl.innerHTML = `
+                        <div class="relative w-20 h-28 border border-emerald-400">
+                            <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                                SOP Terpenuhi · Selesai
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    snapEl.innerHTML = `
+                        <div class="relative w-20 h-28 border border-red-500">
+                            <span class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-600 text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                                ${current.boxLabel}
+                            </span>
+                        </div>
+                    `;
+                }
+            }
+
+            // Status Badge Pill
+            const pill = document.getElementById('alert-badge-pill');
+            if (current.resolved) {
+                pill.className = 'inline-block px-3 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold';
+                pill.textContent = 'ALERT · Selesai';
+            } else if (current.warningSent) {
+                pill.className = 'inline-block px-3 py-1 rounded-full bg-amber-600 text-white text-[10px] font-bold';
+                pill.textContent = 'ALERT · Diteruskan ke Supervisor';
+            } else {
+                pill.className = `inline-block px-3 py-1 rounded-full ${current.type === 'machine' ? 'bg-orange-600' : 'bg-red-700'} text-white text-[10px] font-bold`;
+                pill.textContent = 'ALERT · Baru';
+            }
+
+            // RBAC Action Rendering (Locked to Authenticated User Role)
+            const user = appState.currentUser;
+            const roleHint = document.getElementById('rbac-role-hint');
+            const userChip = document.getElementById('rbac-user-chip');
+            const actionsBox = document.getElementById('rbac-actions-container');
+            userChip.textContent = `${user.nama_lengkap} (${user.user_id})`;
+
+            if (user.role === 'operator_k3') {
+                roleHint.textContent = 'Wewenang Operator K3';
+                const warnBtn = current.warningSent
+                    ? `<button disabled class="w-full py-2.5 px-4 rounded-full bg-gray-800 text-white font-bold text-xs opacity-90 cursor-default">Teguran diteruskan ke Supervisor ✓</button>`
+                    : `<button onclick="handleSendWarning()" class="w-full py-2.5 px-4 rounded-full bg-[#C9185B] hover:bg-[#AD1457] active:scale-[0.99] text-white font-bold text-xs shadow-sm transition">Kirim teguran ke supervisor</button>`;
+
+                actionsBox.innerHTML = `
+                    ${warnBtn}
+                    <div class="w-full py-2.5 px-4 rounded-2xl bg-gray-100 text-gray-500 border border-gray-200 text-[11px] font-semibold flex items-center justify-center gap-2">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-gray-400 shrink-0"></i>
+                        <span>Wewenang Supervisor: Menunggu verifikasi & penutupan kasus di lapangan</span>
+                    </div>
+                `;
+            } else if (user.role === 'supervisor') {
+                roleHint.textContent = 'Wewenang Supervisor';
+                const resolveBtn = current.resolved
+                    ? `<button disabled class="w-full py-2.5 px-4 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-600 font-bold text-xs">Kasus sudah ditutup ✓</button>`
+                    : `<button onclick="handleMarkResolved()" class="w-full py-2.5 px-4 rounded-full bg-[#C9185B] hover:bg-[#AD1457] active:scale-[0.99] text-white font-bold text-xs shadow-sm transition">Tandai selesai</button>`;
+
+                actionsBox.innerHTML = `
+                    ${resolveBtn}
+                    <p class="text-[10px] text-gray-500 text-center pt-0.5">
+                        Penutupan kasus akan tercatat atas nama <span class="font-bold text-gray-700">${user.nama_lengkap} (${user.user_id})</span>.
+                    </p>
+                `;
+            } else {
+                // Manajer (Read-Only)
+                roleHint.textContent = 'Mode Pantau Manajer (Read-Only)';
+                actionsBox.innerHTML = `
+                    <div class="p-3 rounded-2xl bg-softpink/60 border border-pink-200 text-[11px] text-gray-700">
+                        <p class="font-bold text-[#C9185B] mb-0.5">Ringkasan Penanganan:</p>
+                        <p>${current.resolved ? 'Kasus telah ditutup oleh Supervisor dan zona kembali aman.' : (current.warningSent ? 'Sedang ditangani di lapangan oleh Supervisor.' : 'Menunggu eskalasi dari Operator K3.')}</p>
+                    </div>
+                    <button onclick="switchTab('laporan')"
+                        class="w-full py-2.5 px-4 rounded-full bg-[#C9185B] hover:bg-[#AD1457] text-white font-bold text-xs shadow-sm transition">
+                        Lihat Laporan & Rekomendasi AI →
+                    </button>
+                `;
+            }
+
+            // Render History Rows
+            const riwayatEl = document.getElementById('riwayat-container');
+            riwayatEl.innerHTML = current.history.map((h, idx) => `
+                <div class="flex items-start gap-3 ${idx > 0 ? 'pt-2 border-t border-gray-100' : ''}">
+                    <span class="text-gray-400 font-medium shrink-0">${h.time} WIB</span>
+                    <span class="${h.highlight ? 'text-emerald-700 font-bold' : 'text-gray-800 font-medium'}">${h.text}</span>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function handleSendWarning() {
+            const user = appState.currentUser;
+            if (user.role !== 'operator_k3') {
+                showToast('Hanya Operator K3 yang mengirim eskalasi teguran.', 'info');
+                return;
+            }
+            const current = appState.alerts.find(a => a.id === appState.selectedAlertId);
+            if (!current || current.warningSent) return;
+
+            const nowWib = getJakartaTime(false);
+            current.warningSent = true;
+            current.history.push({
+                time: nowWib,
+                text: `Diteruskan ke Supervisor oleh ${user.nama_lengkap} (${user.user_id}) · ${current.zone}`
+            });
+
+            syncAllUI();
+            showToast(`Alert ${current.cam} diteruskan ke Supervisor!`, 'success');
+        }
+
+        function handleMarkResolved() {
+            const user = appState.currentUser;
+            if (user.role !== 'supervisor') {
+                showToast('Akses ditolak: Hanya Supervisor yang dapat menutup kasus.', 'info');
+                return;
+            }
+            const current = appState.alerts.find(a => a.id === appState.selectedAlertId);
+            if (!current || current.resolved) return;
+
+            const nowWib = getJakartaTime(false);
+            current.resolved = true;
+            current.history.push({
+                time: nowWib,
+                text: `Kasus ditutup oleh ${user.nama_lengkap} (${user.user_id}) · ${current.cam} kini Aman`,
+                highlight: true
+            });
+
+            syncAllUI();
+            showToast(`Kasus selesai! Status ${current.cam} otomatis berubah menjadi Aman.`, 'success');
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const dotColor = type === 'success' ? 'bg-emerald-500' : 'bg-[#C9185B]';
+
+            el.className = 'pointer-events-auto bg-white text-gray-900 px-3.5 py-2.5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-2.5 text-xs font-semibold screen-fade';
+            el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span>${msg}</span>`;
+            container.appendChild(el);
+
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.2s ease';
+                setTimeout(() => el.remove(), 200);
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
